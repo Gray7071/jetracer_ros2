@@ -1,0 +1,9 @@
+# IMU校准服务
+---
+bool success
+float64 gyro_offset_x
+float64 gyro_offset_y
+float64 gyro_offset_z
+float64 accel_offset_x
+float64 accel_offset_y
+float64 accel_offset_z

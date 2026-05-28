@@ -1,0 +1,6 @@
+# 设置电机速度服务
+float64 linear_x     # 线速度 (m/s)
+float64 angular_z    # 角速度 (rad/s)
+---
+bool success         # 是否执行成功
+string message       # 状态信息

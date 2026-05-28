@@ -1,0 +1,67 @@
+# JetRacer Configuration — NVIDIA Jetson Orin
+# Tune these parameters for your specific hardware
+
+# --- MPU6050 IMU ---
+mpu6050:
+  i2c_bus: "/dev/i2c-1"
+  i2c_addr: 0x68
+  frequency: 200
+  calibrate_on_start: true
+  gyro_range: 2       # ±1000 deg/s
+  accel_range: 2      # ±8g
+  dlpf: 5
+  alpha: 0.96         # Complementary filter coefficient
+
+# --- Serial Bridge (STM32 UART) ---
+serial_bridge:
+  port: "/dev/ttyTHS1"     # Jetson Orin UART1
+  baudrate: 115200
+  read_timeout_ms: 50
+  heartbeat_interval_ms: 200
+
+# --- Motor Control PID ---
+motor_control:
+  control_frequency: 50
+  # Speed PID
+  speed_kp: 80.0
+  speed_ki: 10.0
+  speed_kd: 2.0
+  # Steering PID
+  steering_kp: 60.0
+  steering_ki: 5.0
+  steering_kd: 1.5
+  # Vehicle geometry
+  wheel_base: 0.18         # meters
+  wheel_radius: 0.032      # meters
+  max_linear_speed: 1.5    # m/s
+  max_angular_speed: 4.0   # rad/s
+  max_pwm: 1000
+  min_pwm: -1000
+
+# --- Line Tracking ---
+line_tracking:
+  base_speed: 0.4            # m/s
+  max_angular: 3.0           # rad/s
+  corner_speed_factor: 0.5   # slow down at corners
+  line_kp: 2.5
+  line_ki: 0.3
+  line_kd: 1.0
+  lost_line_timeout: 0.5     # seconds
+  control_frequency: 100
+
+# --- Obstacle Detection ---
+obstacle_detection:
+  camera_topic: "/camera/image_raw"
+  confidence_threshold: 0.4
+  process_every_n_frames: 3  # Process every Nth frame for performance
+
+# --- Navigation ---
+navigation:
+  obstacle_stop_distance: 0.3   # m
+  obstacle_slow_distance: 1.0   # m
+  grass_speed: 0.8              # m/s
+  bump_speed: 0.3               # m/s
+  steps_speed: 0.2              # m/s
+  tilt_threshold: 0.3           # rad
+  cross_speed_factor: 0.6
+  cross_duration_ms: 1500

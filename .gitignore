@@ -1,0 +1,29 @@
+# ROS2 / Colcon
+build/
+install/
+log/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Compiled
+*.o
+*.obj
+*.so
+*.a
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ROS
+*.bag
